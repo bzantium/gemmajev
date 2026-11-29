@@ -22,10 +22,8 @@ The examples build on [NanoJev](https://github.com/TianyuCodings/NanoJev).
 
 ## Talk
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/devfest-2026-dark.png">
-  <img alt="DevFest" src="docs/assets/devfest-2026.png" width="320">
-</picture>
+<img alt="DevFest" src="docs/assets/devfest-2026.png#gh-light-mode-only" width="320">
+<img alt="DevFest" src="docs/assets/devfest-2026-dark.png#gh-dark-mode-only" width="320">
 
 Companion code for **"Building a Jev-style Model with Gemma and Tunix"**, presented at DevFest
 Surabaya 2026, hosted by GDG Surabaya in Surabaya, Indonesia, on December 12, 2026. `#DevFest`

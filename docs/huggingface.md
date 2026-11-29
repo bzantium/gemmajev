@@ -8,8 +8,8 @@ the trained backbone and scalar candidate head. No retraining is needed to run i
 | [bzantium/gemma-3-270m-jev](https://huggingface.co/bzantium/gemma-3-270m-jev) | Transformers, CPU or CUDA | FP32 `model.safetensors` |
 | [bzantium/gemma-3-270m-jev-mlx](https://huggingface.co/bzantium/gemma-3-270m-jev-mlx) | MLX, Apple Silicon | FP32 backbone and head safetensors |
 
-The repositories are private during code review. Authenticate with a Hugging Face
-account that has access. Model weights use the Gemma terms; the code is Apache-2.0.
+Both repositories are public; downloading them needs no Hugging Face login.
+Model weights use the Gemma terms; the code is Apache-2.0.
 
 ## Transformers
 

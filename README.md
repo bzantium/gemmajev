@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#demos">Demos</a> ·
-  <a href="#models">Models</a> ·
-  <a href="docs/interface.md">Input &amp; output</a> ·
+  <a href="#demos">Demos</a> |
+  <a href="#models">Models</a> |
+  <a href="docs/interface.md">Input &amp; output</a> |
   <a href="docs/training.md">Training</a>
 </p>
 
@@ -21,6 +21,11 @@ answers in a batch and returns probabilities, without decoding response tokens.
 The examples build on [NanoJev](https://github.com/TianyuCodings/NanoJev).
 
 ## Talk
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/devfest-2026-dark.png">
+  <img alt="DevFest" src="docs/assets/devfest-2026.png" width="320">
+</picture>
 
 Companion code for **"Building a Jev-style Model with Gemma and Tunix"**, presented at DevFest
 Surabaya 2026, hosted by GDG Surabaya in Surabaya, Indonesia, on December 12, 2026. `#DevFest`
@@ -36,14 +41,14 @@ This is an independent community project. It is not affiliated with or endorsed 
 
 ## Demos
 
-### ViZDoom · Aim, then fire
+### ViZDoom: Aim, then fire
 
 [![Jev, NanoJev and GemmaJev aiming and firing in ViZDoom](demos/media/vizdoom.gif)](demos/media/vizdoom.mp4)
 
 The model scores **left, right, shoot and noop** from a text observation.
 The three panels replay Jev, NanoJev and our trained Gemma on the same scenario.
 
-### Maze · Find the exit
+### Maze: Find the exit
 
 [![Jev, NanoJev and GemmaJev exploring a 50×50 maze](demos/media/maze.gif)](demos/media/maze.mp4)
 
@@ -51,7 +56,7 @@ Gemma sees a **5×5 local window** and estimates whether each adjacent cell is
 open. The shared controller explores and remembers paths; the full map is for
 viewers.
 
-### Maze · Navigate with memory
+### Maze: Navigate with memory
 
 [![Gemma navigating three mazes](demos/media/three-mazes.jpg)](demos/media/three-mazes.mp4)
 
@@ -147,7 +152,7 @@ web/           Templates for replaying your own game traces
 tools/         Benchmarks, replay builders and video recording
 ```
 
-[Development](docs/development.md) · [Training configs](configs)
+[Development](docs/development.md) | [Training configs](configs)
 
 ## Acknowledgments
 

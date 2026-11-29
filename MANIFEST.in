@@ -6,6 +6,6 @@ recursive-include tools *.py
 recursive-include web *.html *.css *.js
 recursive-include configs *.json
 recursive-include tests *.py
-recursive-include docs *.md *.json
+recursive-include docs *.md *.json *.png
 recursive-include demos *.html *.css *.md *.json *.jpg *.gif *.mp4
 include demos/NANOJEV-LICENSE

@@ -21,7 +21,7 @@ The FP32 MLX export matches all 40 Tunix reference decisions (32 Maze movement,
 averaged 35.1 ms over ten warm calls on an M2 Max. This covers tokenization,
 scoring and answer construction on one observation, not complete gameplay.
 
-[MLX conversion report](results/navigation-mlx-fp32.json) · [Download weights](huggingface.md)
+[MLX conversion report](results/navigation-mlx-fp32.json) | [Download weights](huggingface.md)
 
 ## Local-safety model
 
@@ -36,7 +36,7 @@ on the same frozen inputs. The original set has correlated questions and some
 local patterns shared with training. The expanded set separates maps and local
 pattern families, but its 50×50 loop-maze subset contains only one map.
 
-[Initial result](results/baseline.json) · [Continued result](results/maze-expanded.json) · [Data and training lineage](training.md)
+[Initial result](results/baseline.json) | [Continued result](results/maze-expanded.json) | [Data and training lineage](training.md)
 
 ## Apple GPU inference
 
@@ -79,4 +79,4 @@ in the README use the initial checkpoint, while the three-maze recording uses
 the movement-trained checkpoint. Its three demonstration maps are included in
 training, and its new controller masks blocked moves and handles backtracking.
 
-[Full timing summaries](results/) · [MLX reproduction](mlx.md)
+[Full timing summaries](results/) | [MLX reproduction](mlx.md)

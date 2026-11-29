@@ -6,6 +6,7 @@
   <a href="https://huggingface.co/bzantium/gemma-3-270m-jev"><img alt="Hugging Face model" src="https://img.shields.io/badge/Model-Gemma_3_270M-FFD21E?logo=huggingface&amp;logoColor=black"></a>
   <a href="https://huggingface.co/bzantium/gemma-3-270m-jev-mlx"><img alt="MLX model for Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-MLX-222222?logo=apple&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="Code license: Apache 2.0" src="https://img.shields.io/badge/Code-Apache_2.0-757575"></a>
+  <a href="#talk"><img alt="DevFest Surabaya 2026 talk" src="https://img.shields.io/badge/Talk-DevFest_Surabaya_2026-4285F4"></a>
 </p>
 
 <p align="center">
@@ -18,6 +19,20 @@
 Give the model an observation, a question and possible answers. It scores the
 answers in a batch and returns probabilities, without decoding response tokens.
 The examples build on [NanoJev](https://github.com/TianyuCodings/NanoJev).
+
+## Talk
+
+Companion code for **"Building a Jev-style Model with Gemma and Tunix"**, presented at DevFest
+Surabaya 2026, hosted by GDG Surabaya in Surabaya, Indonesia, on December 12, 2026. `#DevFest`
+
+No GPU is needed to follow along: play the recorded demos with
+`python3 -m http.server 8000 --directory demos`, or run the trained model on CPU with
+[Transformers](docs/huggingface.md#transformers). Training needs one Linux GPU and access to the
+Gemma 3 270M IT base model on Hugging Face; see the [training guide](docs/training.md).
+
+Slides and the recording will be linked here after the talk.
+
+This is an independent community project. It is not affiliated with or endorsed by Google or TypeSafe.
 
 ## Demos
 
@@ -63,7 +78,7 @@ Both exports contain the same trained backbone and candidate head in FP32.
 | [gemma-3-270m-jev](https://huggingface.co/bzantium/gemma-3-270m-jev) | Transformers, CPU / CUDA | [Download and run](docs/huggingface.md#transformers) |
 | [gemma-3-270m-jev-mlx](https://huggingface.co/bzantium/gemma-3-270m-jev-mlx) | MLX, Apple Silicon | [Run on a Mac](docs/huggingface.md#mlx) |
 
-Weights are private during review and require Hugging Face access. These are
+The weights are public on Hugging Face. These are
 candidate-scoring models; use the supplied adapter instead of a chat or text-generation
 pipeline. The weights follow the Gemma terms, separately from the code license.
 

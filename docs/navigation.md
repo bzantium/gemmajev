@@ -121,7 +121,7 @@ difference of 0.00000681. One movement question averaged 35.1 ms over ten warm
 calls on an M2 Max. This is a small runtime check; full movement rollouts have
 not been evaluated through MLX. [Download the trained exports](huggingface.md).
 
-[Training result](results/navigation-rehearsal.json) ·
-[Matched demo comparison](results/navigation-comparison-demo.json) ·
-[Separate-map comparison](results/navigation-comparison-test.json) ·
+[Training result](results/navigation-rehearsal.json) |
+[Matched demo comparison](results/navigation-comparison-demo.json) |
+[Separate-map comparison](results/navigation-comparison-test.json) |
 [ViZDoom gameplay check](results/navigation-doom.json)

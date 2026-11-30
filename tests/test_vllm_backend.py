@@ -53,6 +53,56 @@ class VLLMTransportTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         self.engine.score(self.encoded)
 
+    def test_http_errors_keep_the_server_message(self):
+        from urllib.error import HTTPError
+
+        error = HTTPError(
+            self.engine.url, 400, "Bad Request", {}, io.BytesIO(b'{"message": "too long"}')
+        )
+        with patch("gemmajev.vllm_backend.urlopen", side_effect=error):
+            with self.assertRaisesRegex(ValueError, "too long"):
+                self.engine.score(self.encoded)
+
+
+class VLLMPredictTest(unittest.TestCase):
+    def test_predict_normalizes_each_question_over_its_own_candidates(self):
+        engine = VLLMGameEngine.__new__(VLLMGameEngine)
+        engine.config = {"max_length": 512}
+        engine.tokenizer = object()
+        rows = [("choice", ["north", "east", "south", "west"]), ("boolean", ["false", "true"])]
+
+        def fake_row(state, question):
+            kind = question["type"]
+            keys = dict(rows)[kind]
+            return dict(candidates=keys), keys
+
+        def fake_encode(batch, tokenizer, max_length):
+            mask = np.array([[True] * 4, [True, True, False, False]])
+            return dict(candidate_mask=mask)
+
+        scores = np.array([[2.0, 0.0, 0.0, 0.0], [0.0, 1.0, -np.inf, -np.inf]])
+        request = {
+            "states": [
+                {
+                    "id": "s",
+                    "state": {},
+                    "questions": {"move": {"type": "choice"}, "open": {"type": "boolean"}},
+                }
+            ]
+        }
+        with (
+            patch("gemmajev.vllm_backend.decision_row", side_effect=fake_row),
+            patch("gemmajev.vllm_backend.encode_compact_games", side_effect=fake_encode),
+            patch.object(VLLMGameEngine, "score", return_value=scores),
+        ):
+            out = engine.predict(request)
+        answers = out["states"][0]["answers"]
+        move = answers["move"]["probabilities"]
+        self.assertAlmostEqual(sum(move.values()), 1.0)
+        self.assertGreater(move["north"], move["east"])
+        self.assertAlmostEqual(answers["open"]["probabilities"]["true"], 1 / (1 + np.exp(-1.0)))
+        self.assertEqual(out["execution"], {"forward_passes": 1, "network_model_calls": 1})
+
 
 if __name__ == "__main__":
     unittest.main()

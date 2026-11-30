@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -41,8 +42,14 @@ class VLLMGameEngine:
             raise ValueError("At least one real candidate is required")
         payload = dict(model=self.model, input=inputs, use_activation=False)
         request = Request(self.url, json.dumps(payload).encode(), self.headers)
-        with urlopen(request, timeout=120) as response:
-            data = json.load(response)["data"]
+        try:
+            with urlopen(request, timeout=120) as response:
+                data = json.load(response)["data"]
+        except HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")
+            raise ValueError(f"vLLM rejected the request ({error.code}): {detail}") from error
+        if not all(isinstance(d, dict) and "index" in d and "probs" in d for d in data):
+            raise ValueError("Each vLLM result needs an index and probs")
         if len(data) != len(inputs) or {d["index"] for d in data} != set(range(len(inputs))):
             raise ValueError("vLLM returned missing, duplicate or unexpected candidate indices")
         scores = np.full(encoded["candidate_mask"].shape, -np.inf, dtype=np.float64)
@@ -79,5 +86,8 @@ class VLLMGameEngine:
             for (index, qid, kind, keys, _), values in zip(batch, probs, strict=True):
                 returned[index]["answers"][qid] = format_answer(kind, keys, values[: len(keys)])
             calls += 1
-        # GPU forward-pass count belongs to the server's scheduler, not this client.
-        return dict(states=returned, execution=dict(network_model_calls=calls))
+        # Same keys as the other backends. Each call is one /classify request; how the
+        # server batches it into GPU forward passes belongs to its scheduler.
+        return dict(
+            states=returned, execution=dict(forward_passes=calls, network_model_calls=calls)
+        )

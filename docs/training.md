@@ -59,10 +59,23 @@ shared with its training set. The expanded split improves separation, but its
 50×50 loop-maze validation subset contains only one map. Treat reported accuracy
 as a limited classification check, not a broad navigation benchmark.
 
+## Train with one command
+
+After the setup above, this prepares every dataset, checks the inputs and runs
+all five training configs in order, in a **single-GPU environment**:
+
+```bash
+scripts/train_all.sh
+```
+
+The result, `runs/navigation-rehearsal`, is the released movement model. A run
+that already has `result.json` is skipped, so the command can be repeated after
+an interruption. The sections below describe each step.
+
 ## Restore the selected training lineage
 
 All runs use seed 17, batch size 8 and a maximum of 512 tokens per candidate.
-Run each command in a **single-GPU environment**, with a fresh output folder:
+To run the base steps by hand, use a fresh output folder for each:
 
 ```bash
 .venv/bin/python scripts/train.py \

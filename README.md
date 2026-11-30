@@ -132,8 +132,16 @@ returned probabilities have not been validated as calibrated confidence.
 
 ## Train and run
 
-Start with [setup and the base checkpoint](docs/training.md), then follow the
-[movement recipe](docs/navigation.md) to reproduce the three-maze model. The
+After [setup](docs/training.md#prepare-the-inputs), one command prepares the data
+and trains the released movement model:
+
+```bash
+scripts/train_all.sh
+```
+
+It runs five Tunix training configs in order, each continuing the previous
+checkpoint; the [training guide](docs/training.md) and
+[movement recipe](docs/navigation.md) explain each step. The
 [game guide](docs/demos.md) covers running and recording both interfaces. Training
 uses one GPU; checkpoints, data and caches stay inside this repository.
 

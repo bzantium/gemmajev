@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only", action="store_true")
-    parser.add_argument("--config", default="configs/baseline.json")
+    parser.add_argument("--config", default="configs/train.json")
     args = parser.parse_args()
     cfg = json.loads((ROOT / args.config).read_text())
     tokenizer = ChatTokenizer(
@@ -28,7 +28,7 @@ def main():
         if not (folder / f"{split}.jsonl").exists():
             continue
         rows = [json.loads(line) for line in (folder / f"{split}.jsonl").read_text().splitlines()]
-        maxima = {"maze": 0, "basic": 0}
+        maxima = dict.fromkeys(dict.fromkeys(r["task"] for r in rows), 0)
         for start in range(0, len(rows), 32):
             batch = rows[start : start + 32]
             data = encode_games(

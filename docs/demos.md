@@ -94,6 +94,6 @@ JAX_PLATFORMS=cpu .venv/bin/python tools/benchmark_cpu.py \
   --run runs/train --cores 8 --output runs/cpu-check
 ```
 
-The recorded eight-core Xeon measurement fell from 7.87 seconds to 1.26 seconds
-per observation after compact batching. These are warm measurements on a small
+The recorded eight-core Xeon measurement, on the earlier open/blocked checkpoint,
+fell from 7.87 seconds to 1.26 seconds per observation after compact batching. These are warm measurements on a small
 fixed input set. See the separate MLX measurements for the M2 Max.

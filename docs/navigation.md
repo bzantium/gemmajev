@@ -54,9 +54,9 @@ same case/output arguments. See [MLX setup](mlx.md).
 ## Results
 
 On the same frozen questions, before training (pretrained Gemma with the
-seed-17 head and no updates) and after:
+seed-17 head and no updates) and the published model:
 
-| Task | Before training | After training |
+| Task | Before training | Published model |
 | --- | ---: | ---: |
 | Maze next direction, 196 questions | 23.0% | 70.4% |
 | ViZDoom expert action, 201 questions | 39.3% | 90.0% |

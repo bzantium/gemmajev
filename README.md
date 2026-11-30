@@ -132,10 +132,16 @@ returned probabilities have not been validated as calibrated confidence.
 
 ## Train and run
 
-Start with [setup and the base checkpoint](docs/training.md), then follow the
-[movement recipe](docs/navigation.md) to reproduce the three-maze model. The
-[game guide](docs/demos.md) covers running and recording both interfaces. Training
-uses one GPU; checkpoints, data and caches stay inside this repository.
+After [setup and data preparation](docs/training.md), one Tunix run trains a
+model on Maze movement, Maze open/blocked and ViZDoom questions together:
+
+```bash
+.venv/bin/python scripts/train.py --config configs/train.json --output runs/train
+```
+
+The [movement recipe](docs/navigation.md) covers the three-maze controller and
+the [game guide](docs/demos.md) covers running and recording both interfaces.
+Training uses one GPU; checkpoints, data and caches stay inside this repository.
 
 See [gameplay results and measurement details](docs/results.md).
 

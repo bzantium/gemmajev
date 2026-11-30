@@ -1,0 +1,301 @@
+{
+  "status": "completed",
+  "model": "gemma-3-270m-it",
+  "head_seed": 17,
+  "updates": 0,
+  "dataset": "gemmajev-combined",
+  "validation_sha256": "b724e64f081316918bb39c7469f3f61587f100c094f6585577d4949f88ebb8cc",
+  "device": "TFRT_CPU_0",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "untrained": {
+    "maze": {
+      "count": 196,
+      "accuracy": 0.22959183673469388,
+      "ce": 1.3898462462171397,
+      "brier": 0.7519201014359117,
+      "ece": 0.04728102728061176,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 196,
+          "accuracy": 0.22959183673469388,
+          "confidence": 0.27687286401530564
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.7999999999999999,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "chosen": {
+        "east": 196,
+        "north": 0,
+        "south": 0,
+        "west": 0
+      },
+      "answers": {
+        "east": 45,
+        "north": 45,
+        "south": 52,
+        "west": 54
+      }
+    },
+    "maze_safety": {
+      "count": 1296,
+      "accuracy": 0.4074074074074074,
+      "ce": 0.758649350510252,
+      "brier": 0.5640192363361243,
+      "ece": 0.20007059322261098,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 496,
+          "accuracy": 0.42338709677419356,
+          "confidence": 0.5843774230141263
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 800,
+          "accuracy": 0.3975,
+          "confidence": 0.6218003587518715
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.7999999999999999,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "chosen": {
+        "false": 1296,
+        "true": 0
+      },
+      "answers": {
+        "false": 528,
+        "true": 768
+      }
+    },
+    "basic": {
+      "count": 201,
+      "accuracy": 0.39303482587064675,
+      "ce": 1.2465154712958817,
+      "brier": 0.6925323392829983,
+      "ece": 0.011231592666853139,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 201,
+          "accuracy": 0.39303482587064675,
+          "confidence": 0.3818032332037936
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.7999999999999999,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "accuracy": null,
+          "confidence": null
+        }
+      ],
+      "chosen": {
+        "left": 0,
+        "noop": 0,
+        "right": 201,
+        "shoot": 0
+      },
+      "answers": {
+        "left": 60,
+        "noop": 9,
+        "right": 79,
+        "shoot": 53
+      }
+    }
+  },
+  "head_seed_spread": {
+    "maze": {
+      "seeds": 50,
+      "mean": 0.21816326530612248,
+      "min": 0.01020408163265306,
+      "max": 0.5204081632653061
+    },
+    "maze_safety": {
+      "seeds": 50,
+      "mean": 0.49016975308641975,
+      "min": 0.4074074074074074,
+      "max": 0.5925925925925926
+    },
+    "basic": {
+      "seeds": 50,
+      "mean": 0.22318407960199008,
+      "min": 0.04477611940298507,
+      "max": 0.40298507462686567
+    }
+  }
+}

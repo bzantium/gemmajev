@@ -1,14 +1,15 @@
 # Run the trained model on a Mac
 
-These measurements use the `maze-expanded` local-safety checkpoint on an Apple
-M2 Max GPU. They do not measure the movement checkpoint in the three-maze video.
+These measurements use an earlier open/blocked checkpoint
+([configs](../configs/history/)) on an Apple M2 Max GPU. They do not measure the
+published movement model, and a newly trained checkpoint gives different values.
 Use **FP32** by default: it closely matches the original candidate probabilities,
 while FP16 and 8-bit weights offered little additional speed in this measurement.
 Export preserves the trained weights; it does not perform additional training.
 
-The latest movement checkpoint is available as a [verified MLX download](huggingface.md#mlx).
+The published model is available as a [verified MLX download](huggingface.md#mlx).
 It matches 40 Tunix reference decisions and averages 35.1 ms for one movement
-question on one timed observation. The results below concern four local-safety
+question on one timed observation. The results below concern four open/blocked
 questions per observation, so the two timing numbers describe different workloads.
 
 ## Results
@@ -53,7 +54,7 @@ source scripts/env.sh
 .venv-mlx/bin/python scripts/fetch_resources.py --source-only
 .venv-mlx/bin/python examples/prepare_mazes.py
 .venv-mlx/bin/python examples/maze_mlx.py \
-  --model artifacts/maze-expanded-mlx \
+  --model artifacts/gemmajev-mlx \
   --precision float32 \
   --output runs/mlx-three-mazes
 ```
@@ -66,7 +67,7 @@ To repeat the output and latency check:
 ```bash
 source scripts/env.sh
 .venv-mlx/bin/python tools/validate_mlx.py \
-  --model artifacts/maze-expanded-mlx \
+  --model artifacts/gemmajev-mlx \
   --output runs/mlx-check
 ```
 
@@ -92,8 +93,8 @@ Export a completed checkpoint in the existing Tunix environment:
 ```bash
 source scripts/env.sh
 JAX_PLATFORMS=cpu .venv/bin/python scripts/export_mlx.py \
-  --run runs/maze-expanded \
-  --output artifacts/maze-expanded-mlx
+  --run runs/train \
+  --output artifacts/gemmajev-mlx
 ```
 
 The exporter restores the trained backbone and learned head, converts projection

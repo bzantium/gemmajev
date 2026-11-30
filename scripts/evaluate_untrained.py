@@ -20,6 +20,7 @@ from flax import nnx
 
 from gemmajev.interface import encode_games
 from gemmajev.model import hidden_states
+from gemmajev.observations import format_rows
 from gemmajev.runtime import evaluate_arrays, load_model, metrics, project_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/train.json")
     parser.add_argument("--head-seeds", type=int, default=50)
-    parser.add_argument("--output", default="docs/results/untrained.json")
+    parser.add_argument("--output", default="runs/untrained.json")
     args = parser.parse_args()
     cfg = json.loads(project_path(args.config).read_text())
     folder = ROOT / "data" / cfg["dataset"]
@@ -47,9 +48,16 @@ def main():
     assert (
         hashlib.sha256(path.read_bytes()).hexdigest() == manifest["splits"]["validation"]["sha256"]
     )
+    for name, expected in manifest["inputs_sha256"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+    if args.head_seeds <= cfg["seed"]:
+        parser.error(f"--head-seeds must exceed the training seed {cfg['seed']}")
     rows = [json.loads(line) for line in path.read_text().splitlines()]
+    jax.config.update("jax_default_matmul_precision", "highest")
     model, tokenizer, mesh = load_model(cfg["seed"], cfg["model_name"], "chat")
-    data = encode_games(rows, tokenizer, cfg["max_length"])
+    data = encode_games(
+        format_rows(rows, cfg.get("observation_layout", "original")), tokenizer, cfg["max_length"]
+    )
     tasks = np.array([r["task"] for r in rows])
     task_names = list(dict.fromkeys(tasks.tolist()))
 

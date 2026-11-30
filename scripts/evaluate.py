@@ -70,7 +70,7 @@ def main():
         },
         models={},
     )
-    for label, run in (("reference", args.reference), ("run", args.run)):
+    for label, run in (("previous", args.reference), ("continued", args.run)):
         engine = GameEngine(run)
         result = dict(
             run=run,

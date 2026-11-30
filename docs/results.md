@@ -5,7 +5,7 @@
 The bundled three-maze recording uses the published model. On the same frozen
 validation questions, the untrained starting model and the published model score:
 
-| Task | Before training | Movement model |
+| Task | Before training | Published model |
 | --- | ---: | ---: |
 | Maze next direction, 196 questions | 23.0% | 70.4% |
 | ViZDoom action, 201 questions | 39.3% | 90.0% |
@@ -18,8 +18,11 @@ seeds the untrained score ranges from 1.0% to 52.0% (Maze) and 4.5% to 40.3%
 (ViZDoom). The ViZDoom value matches the pre-training score recorded on GPU. On the 1,296
 open/blocked Maze validation questions it answers "blocked" every time, for 40.7%.
 
+The published model was trained with the [earlier configs](../configs/history/), so a
+run of `configs/train.json` may give different numbers.
+
 [Untrained result](results/untrained.json) |
-`.venv/bin/python scripts/evaluate_untrained.py`
+`.venv/bin/python scripts/evaluate_untrained.py --output docs/results/untrained.json`
 
 The three demo maps are included in training. Four separate development maps
 produce two shorter and two longer routes under the same controller. See the
@@ -47,7 +50,7 @@ on the same frozen inputs. The original set has correlated questions and some
 local patterns shared with training. The expanded set separates maps and local
 pattern families, but its 50×50 loop-maze subset contains only one map.
 
-[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json) | [Data and training](training.md)
+[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json) | [Configs](../configs/history/)
 
 ## Apple GPU inference
 
@@ -92,5 +95,3 @@ training, and its new controller masks blocked moves and handles backtracking.
 
 [Full timing summaries](results/) | [MLX reproduction](mlx.md)
 
-The published checkpoint was trained with an earlier version of the training
-recipe, so a run of `configs/train.json` may give different numbers.

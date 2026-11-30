@@ -132,7 +132,7 @@ returned probabilities have not been validated as calibrated confidence.
 
 ## Train and run
 
-After [setup and data preparation](docs/training.md), one Tunix run trains the
+After [setup and data preparation](docs/training.md), one Tunix run trains a
 model on Maze movement, Maze open/blocked and ViZDoom questions together:
 
 ```bash

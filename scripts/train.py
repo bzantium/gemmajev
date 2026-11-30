@@ -128,6 +128,12 @@ def main():
     priority_schedule = None
     if cfg.get("maze_error_replay"):
         assert task_batches["maze"] == 4
+        # Replay ranks binary open/blocked rows stored under task "maze".
+        assert all(
+            row["question_id"].startswith("clear_")
+            for row in rows["train"]
+            if row["task"] == "maze"
+        ), "maze_error_replay needs open/blocked rows under task maze"
         if cfg.get("maze_replay_cache"):
             cached = json.loads((cache_run / "metadata.json").read_text())
             assert cached["config"].get("observation_layout", "original") == cfg.get(

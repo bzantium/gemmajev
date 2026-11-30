@@ -115,6 +115,10 @@ On one NVIDIA B300, with the FP32 command above:
   and network travel from another machine. It is not an optimized latency claim.
 
 [Recorded versions, settings and results](results/navigation-vllm-fp32.json).
+That file combines the tool's report with details it cannot read from the server
+(GPU, precision, attention backend, weight hashes and timing), recorded by hand from
+the same run. vLLM does not report the served dtype, so launch the server in FP32 as
+shown above before trusting a passing check.
 The server was stopped after verification. No training or weight changes were
 needed. The client explicitly requests token lists so both Transformers 4.x and
 5.x preserve the training inputs.

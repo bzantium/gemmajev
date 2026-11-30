@@ -116,8 +116,8 @@ current API structure; their values can vary slightly across numerical backends.
 
 [maze_request.json](../examples/maze_request.json) asks four Boolean questions
 about neighboring cells. Its [MLX FP32 response](../examples/maze_response.json)
-comes from an earlier open/blocked checkpoint ([configs](../configs/history/)), on an
-existing validation observation. A newly trained checkpoint gives different values:
+comes from an earlier open/blocked checkpoint, on an existing validation
+observation. A newly trained checkpoint gives different values:
 
 | Question | P(true) |
 | --- | ---: |

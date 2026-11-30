@@ -69,8 +69,8 @@ python3 -m http.server 8000 --directory demos
 ```
 
 Open **http://localhost:8000**. No model download or GPU needed for playback.
-The two comparison clips come from an earlier checkpoint. Videos are accelerated
-recordings, not live inference.
+The two comparison clips come from an earlier checkpoint; the three-maze clip
+uses the published model. Videos are accelerated recordings, not live inference.
 
 ## Models
 

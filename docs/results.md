@@ -18,9 +18,6 @@ seeds the untrained score ranges from 1.0% to 52.0% (Maze) and 4.5% to 40.3%
 (ViZDoom). The ViZDoom value matches the pre-training score recorded on GPU. On the 1,296
 open/blocked Maze validation questions it answers "blocked" every time, for 40.7%.
 
-The published model was trained with the [earlier configs](../configs/history/), so a
-run of `configs/train.json` may give different numbers.
-
 [Untrained result](results/untrained.json) |
 `.venv/bin/python scripts/evaluate_untrained.py --output docs/results/untrained.json`
 
@@ -50,7 +47,7 @@ on the same frozen inputs. The original set has correlated questions and some
 local patterns shared with training. The expanded set separates maps and local
 pattern families, but its 50×50 loop-maze subset contains only one map.
 
-[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json) | [Configs](../configs/history/)
+[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json)
 
 ## Apple GPU inference
 

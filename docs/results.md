@@ -18,9 +18,6 @@ seeds the untrained score ranges from 1.0% to 52.0% (Maze) and 4.5% to 40.3%
 (ViZDoom). The ViZDoom value matches the pre-training score recorded on GPU. On the 1,296
 open/blocked Maze validation questions it answers "blocked" every time, for 40.7%.
 
-The published model was trained with the [earlier configs](../configs/history/), so a
-run of `configs/train.json` may give different numbers.
-
 [Untrained result](results/untrained.json) |
 `.venv/bin/python scripts/evaluate_untrained.py --output docs/results/untrained.json`
 

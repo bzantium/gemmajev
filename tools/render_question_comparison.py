@@ -29,7 +29,8 @@ before = json.loads((Path(args.before) / f"maze-{args.maze}.json").read_text())[
 after = json.loads((Path(args.after) / f"maze-{args.maze}.json").read_text())
 out = args.output
 st = before["initial_state"]
-assert st["walls"] == after["case"]["initial_state"]["walls"]
+if before["id"] != after["case"]["id"] or st != after["case"]["initial_state"]:
+    raise ValueError(f"Different mazes: {before['id']} vs {after['case']['id']}; pass matching --maze files")
 N = st["size"]; walls = {tuple(w) for w in st["walls"]}
 start, goal = tuple(st["position"]), tuple(st["goal"])
 
@@ -39,18 +40,32 @@ B, A = path(before["steps"]), path(after["steps"])
 
 W, H, FPS = 1600, 1000, 30
 SF = args.font
-f_title = ImageFont.truetype(SF, 52); f_title.set_variation_by_name("Bold")
-f_num = ImageFont.truetype(SF, 56); f_num.set_variation_by_name("Bold")
-f_lab = ImageFont.truetype(SF, 28)
-f_foot = ImageFont.truetype(SF, 28)
+def font(size, bold=False):
+    try:
+        f = ImageFont.truetype(SF, size)
+    except OSError:
+        return ImageFont.load_default(size)  # Pillow >= 10.1
+    if bold:
+        try:
+            f.set_variation_by_name("Bold")
+        except (OSError, ValueError):
+            pass  # static font: use it as is
+    return f
+
+
+f_title = font(52, True)
+f_num = font(56, True)
+f_lab = font(28)
+f_foot = font(28)
 INK=(32,33,36); MUTED=(95,99,104); WALL=(201,205,214); BG=(255,255,255)
 RED=(217,48,37); GREEN=(30,142,62); BLUE=(26,115,232); GOAL=(249,171,0)
 TRAIL_B=(240,170,165); TRAIL_A=(150,205,165)
 
-cell = 11; mpx = cell*N  # 550
+PW = W // 2 - 100
+cell = min(11, (PW - 40) // N); mpx = cell * N
 panels = [dict(short="Before: 4 questions", x=80, tint=(252,232,230), edge=RED, trail=TRAIL_B, steps=B),
           dict(short="After: 1 question", x=W//2+20, tint=(230,244,234), edge=GREEN, trail=TRAIL_A, steps=A)]
-PW = W//2-100; MY = 180
+MY = 180
 
 def base():
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
@@ -65,18 +80,19 @@ def base():
     d.text((W//2, H-30), "Same trained model, same maze. Replayed; not inference speed.", font=f_foot, fill=MUTED, anchor="mm")
     return im
 
-# Both sides advance together; once the right side finishes, the left side fast-forwards.
-slow_rate = 45 / FPS  # attempts per frame until the movement run finishes
-total_b = len(B)
-slow_frames = int(np.ceil(len(A) / slow_rate))
-ff_frames = 6 * FPS
-ff_rate = (total_b - len(A)) / ff_frames
+# Both sides advance together until the shorter run finishes; then the longer one fast-forwards.
+slow_rate = 45 / FPS  # attempts per frame
+lens = [len(B), len(A)]
+short, long_ = min(lens), max(lens)
+slow_frames = int(np.ceil(short / slow_rate))
+ff_frames = 6 * FPS if long_ > short else 0
 hold = 2 * FPS
-counts = []
-for f in range(slow_frames): counts.append(min(total_b, int((f+1)*slow_rate)))
-for f in range(ff_frames): counts.append(min(total_b, len(A) + int((f+1)*ff_rate)))
-counts[-1] = total_b
-counts += [total_b]*hold
+counts = [min(long_, int((f + 1) * slow_rate)) for f in range(slow_frames)]
+ff_rate = (long_ - short) / ff_frames if ff_frames else 0
+counts += [min(long_, short + int((f + 1) * ff_rate)) for f in range(ff_frames)]
+counts[-1] = long_
+counts += [long_] * hold
+ff_side = 0 if len(B) >= len(A) else 1
 
 bg = base()
 layer = [Image.new("RGBA", (W, H), (0,0,0,0)) for _ in panels]
@@ -85,7 +101,7 @@ container = av.open(out, "w"); stream = container.add_stream("libx264", rate=FPS
 stream.width, stream.height, stream.pix_fmt = W, H, "yuv420p"; stream.options = {"crf": "18", "preset": "slow"}
 
 for f, nb in enumerate(counts):
-    targets = [nb, min(nb, len(A))]
+    targets = [min(nb, len(B)), min(nb, len(A))]
     for i, p in enumerate(panels):
         dl = ImageDraw.Draw(layer[i])
         while drawn[i] < targets[i]:
@@ -116,9 +132,9 @@ for f, nb in enumerate(counts):
             d.rounded_rectangle([mx+mpx-140, y+6, mx+mpx, y+58], 26, fill=p["edge"])
             d.text((mx+mpx-70, y+32), "Goal", font=f_lab, fill=BG, anchor="mm")
     if slow_frames <= f < slow_frames + ff_frames:
-        d.rounded_rectangle([panels[0]["mx"]+mpx//2-100, MY+mpx//2-24, panels[0]["mx"]+mpx//2+100, MY+mpx//2+24], 24, fill=(241,243,244)); d.text((panels[0]["mx"]+mpx//2, MY+mpx//2), "fast-forward", font=f_lab, fill=INK, anchor="mm")
+        fx = panels[ff_side]["mx"] + mpx // 2; d.rounded_rectangle([fx-100, MY+mpx//2-24, fx+100, MY+mpx//2+24], 24, fill=(241,243,244)); d.text((fx, MY+mpx//2), "fast-forward", font=f_lab, fill=INK, anchor="mm")
     frame = av.VideoFrame.from_ndarray(np.asarray(im), format="rgb24")
     for pkt in stream.encode(frame): container.mux(pkt)
 for pkt in stream.encode(): container.mux(pkt)
 container.close()
-print("frames", len(counts), "seconds", len(counts)/FPS, "before", total_b, hits[0], "after", len(A), hits[1])
+print("frames", len(counts), "seconds", len(counts) / FPS, "before", len(B), hits[0], "after", len(A), hits[1])

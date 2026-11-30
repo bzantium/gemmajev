@@ -10,22 +10,36 @@
     "backend": "MLX FP32 on Apple silicon"
   },
   "before": {
-    "interface": "Four open/blocked questions per step (one per neighboring cell)",
+    "interface": "Up to four open/blocked questions (one per side) for each newly observed cell; answers are reused when the agent returns",
     "controller": "Original exploration controller (references/nanojev-upstream/scripts/evaluate_model_edges_maze.py); collisions count as attempts",
-    "command": "examples/maze_mlx.py --model artifacts/gemma-3-270m-jev-mlx --precision float32",
-    "cases_sha256": "560030ac4e8b3f3b28e244f54085f74ed0803aa053c8b24d42454b4a915984dd"
+    "command": "examples/maze_mlx.py --model artifacts/gemma-3-270m-jev-mlx --precision float32 --output runs/mlx-three-mazes",
+    "cases_sha256": "560030ac4e8b3f3b28e244f54085f74ed0803aa053c8b24d42454b4a915984dd",
+    "rollout_sha256": {
+      "maze-1.json": "6c886b9c384dd46dc316cdf3da13c4397ea2c410539ad7bb57750340a026cd2e",
+      "maze-2.json": "22c65d12236ff924de3ad04e0f01c10a3a3318ef2e4fc37304cf3d94cfac6b40",
+      "maze-3.json": "6e720c18612949d35a3241e2b4e2b2dba44000b215f514b1e01502ca5c4cd944",
+      "summary.json": "f386dac20d4433349c94029f85df2608304eab75672af7de7750671494d8152f"
+    }
   },
   "after": {
     "interface": "One movement question at each junction",
     "controller": "Model ranks available unvisited legal passages; DFS stack backtracks; forced moves skip inference",
-    "command": "examples/navigate.py --backend mlx --model artifacts/gemma-3-270m-jev-mlx --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit",
-    "cases_sha256": "0abc3f66af8f98ef10f0be79c5d490c1c24580a3af5277e4ca53a54154d4fc8e"
+    "command": "examples/navigate.py --backend mlx --model artifacts/gemma-3-270m-jev-mlx --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit --output runs/three-mazes-movement",
+    "cases_sha256": "0abc3f66af8f98ef10f0be79c5d490c1c24580a3af5277e4ca53a54154d4fc8e",
+    "rollout_sha256": {
+      "maze-1.json": "1e471b9ae88baea4359328a863a062efa0a524f6f61276fe47bc91ffc75f290a",
+      "maze-2.json": "6bcba8eb61909dba9f9df7e7b2f157fb23e1837fbcb07d4660bf7c8ca6afc803",
+      "maze-3.json": "9fbc2b48a1dee8131ccbf4f63cf8128555dee9d7e781a7bf4dc58ab3f18997cc",
+      "summary.json": "0b603c68b6d630152c1c0fa5832e0cb82b50b06272c84925a092264ec9fd407e"
+    }
   },
   "totals": {
     "before_attempts": 5799,
     "after_attempts": 557,
     "before_collisions": 2500,
-    "after_collisions": 0
+    "after_collisions": 0,
+    "before_questions": 8336,
+    "after_model_calls": 157
   },
   "cases": [
     {
@@ -90,5 +104,6 @@
     "The question and the controller both change, so this is not a controlled comparison of the question alone.",
     "All three maps are included in movement training.",
     "Zero collisions in the after column come from legal-action masking in the controller, not from the model."
-  ]
+  ],
+  "rollouts_committed": false
 }

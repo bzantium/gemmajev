@@ -26,6 +26,11 @@
     "duration_seconds": 13.03,
     "scope": "Maze 1 of the three demonstration maps, included in movement training",
     "rollout_summary": "docs/results/question-comparison.json",
-    "renderer": "tools/render_question_comparison.py"
+    "renderer": "tools/render_question_comparison.py",
+    "rollout_sha256": {
+      "before/maze-1.json": "6c886b9c384dd46dc316cdf3da13c4397ea2c410539ad7bb57750340a026cd2e",
+      "after/maze-1.json": "1e471b9ae88baea4359328a863a062efa0a524f6f61276fe47bc91ffc75f290a"
+    },
+    "render_command": "tools/render_question_comparison.py --before runs/mlx-three-mazes --after runs/three-mazes-movement --maze 1"
   }
 }

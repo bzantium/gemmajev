@@ -13,7 +13,7 @@ browser's native controls.
 | `media/vizdoom.mp4` | Jev / NanoJev / GemmaJev, ViZDoom aiming and firing |
 | `media/maze.mp4` | Jev / NanoJev / GemmaJev, one 50×50 maze |
 | `media/three-mazes.mp4` | Movement-trained GemmaJev, three fixed 50×50 mazes |
-| `media/question-comparison.mp4` | The same published model on one of those mazes, asked four open/blocked questions per step (left) or one movement question per junction (right) |
+| `media/question-comparison.mp4` | The same published model on one of those mazes, asked up to four open/blocked questions per new cell (left) or one movement question per junction (right) |
 
 The comparison clips use the initial two-game checkpoint. The three-maze clip
 uses the movement-trained checkpoint and is accelerated to about 14 seconds.

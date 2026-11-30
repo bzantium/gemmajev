@@ -112,11 +112,14 @@ the old way. On the same three demonstration maps, with MLX FP32:
 | 2026121202 | 974 (349) | 131 (0) |
 | 2026121203 | 741 (289) | 200 (0) |
 
-Both finish all three. The open/blocked run asks four questions per step and
+Both finish all three. The open/blocked run asks up to four questions, one per
+side, for each newly observed cell (4,712 / 2,168 / 1,456 questions in all) and
 uses the original exploration controller; the movement run asks one question
-at each junction and uses the DFS controller above. The question and the
+at each junction (46 / 39 / 72 calls) and uses the DFS controller above. The question and the
 controller change together, so this does not isolate either one. The movement
 numbers match the published rollouts exactly.
 [Results](results/question-comparison.json) |
 [Video](../demos/media/question-comparison.mp4), rendered with
-`tools/render_question_comparison.py` from the two saved rollouts.
+`tools/render_question_comparison.py` from maze 1 of the two rollouts. The
+rollouts are not committed; rerun the two commands in the results file and
+check them against its `rollout_sha256` values.

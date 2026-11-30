@@ -132,18 +132,16 @@ returned probabilities have not been validated as calibrated confidence.
 
 ## Train and run
 
-After [setup](docs/training.md#prepare-the-inputs), one command prepares the data
-and trains the released movement model:
+After [setup and data preparation](docs/training.md), one Tunix run trains the
+model on Maze movement, Maze open/blocked and ViZDoom questions together:
 
 ```bash
-scripts/train_all.sh
+.venv/bin/python scripts/train.py --config configs/train.json --output runs/train
 ```
 
-It runs five Tunix training configs in order, each continuing the previous
-checkpoint; the [training guide](docs/training.md) and
-[movement recipe](docs/navigation.md) explain each step. The
-[game guide](docs/demos.md) covers running and recording both interfaces. Training
-uses one GPU; checkpoints, data and caches stay inside this repository.
+The [movement recipe](docs/navigation.md) covers the three-maze controller and
+the [game guide](docs/demos.md) covers running and recording both interfaces.
+Training uses one GPU; checkpoints, data and caches stay inside this repository.
 
 See [gameplay results and measurement details](docs/results.md).
 

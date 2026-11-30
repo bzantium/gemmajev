@@ -1,6 +1,6 @@
 # Download a trained model
 
-Both repositories contain the same `navigation-rehearsal` checkpoint, including
+Both repositories contain the same checkpoint, including
 the trained backbone and scalar candidate head. No retraining is needed to run it.
 
 | Repository | Runtime | Weight format |
@@ -67,11 +67,11 @@ From a completed Tunix run:
 
 ```bash
 .venv/bin/python scripts/export_mlx.py \
-  --run runs/navigation-rehearsal --output artifacts/navigation-mlx
+  --run runs/train --output artifacts/gemmajev-mlx
 .venv/bin/python scripts/export_transformers.py \
-  --source artifacts/navigation-mlx --output artifacts/navigation-transformers
+  --source artifacts/gemmajev-mlx --output artifacts/gemmajev-transformers
 .venv-hf/bin/python tools/validate_transformers.py \
-  --model artifacts/navigation-transformers --output runs/transformers-check
+  --model artifacts/gemmajev-transformers --output runs/transformers-check
 ```
 
 For Mac verification, copy the MLX export into the Mac project and run

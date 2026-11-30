@@ -1,4 +1,4 @@
-"""Score the untrained starting model on the movement model's validation questions.
+"""Score the untrained starting model on the frozen validation questions.
 
 The starting model is the pretrained Gemma 3 270M IT backbone with the candidate
 head initialized exactly as training initializes it (seed 17). No update is
@@ -36,7 +36,7 @@ def pooled(backbone, tokens, lengths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/navigation-rehearsal.json")
+    parser.add_argument("--config", default="configs/train.json")
     parser.add_argument("--head-seeds", type=int, default=50)
     parser.add_argument("--output", default="docs/results/untrained.json")
     args = parser.parse_args()
@@ -51,6 +51,7 @@ def main():
     model, tokenizer, mesh = load_model(cfg["seed"], cfg["model_name"], "chat")
     data = encode_games(rows, tokenizer, cfg["max_length"])
     tasks = np.array([r["task"] for r in rows])
+    task_names = list(dict.fromkeys(tasks.tolist()))
 
     result = dict(
         status="completed",
@@ -66,7 +67,7 @@ def main():
     )
     with mesh:
         features = []
-        for task in ("maze", "basic"):
+        for task in task_names:
             subset = {k: v[tasks == task] for k, v in data.items()}
             report, scores = evaluate_arrays(model, subset, batch_size=8)
             values = [
@@ -93,7 +94,7 @@ def main():
                 )
             )
     features = np.concatenate(features)
-    accuracy = {task: [] for task in ("maze", "basic")}
+    accuracy = {task: [] for task in task_names}
     for seed in range(args.head_seeds):
         head = nnx.Linear(
             features.shape[-1], 1, use_bias=False, param_dtype=jnp.float32, rngs=nnx.Rngs(seed)

@@ -2,7 +2,7 @@
 
 GemmaJev scores supplied candidates. It does not decode a JSON answer or generate
 a route through the maze. The current movement model and the original
-local-safety model use different questions:
+open/blocked interface use different questions:
 
 | Task | Questions per state | Candidates per question |
 | --- | ---: | --- |
@@ -59,8 +59,8 @@ Local map:
 Available directions: north, south.
 ```
 
-The question asks for the next movement direction toward the goal. The final
-`navigation-rehearsal` checkpoint produced these [recorded probabilities](../examples/navigation_response.json):
+The question asks for the next movement direction toward the goal. The published
+checkpoint produced these [recorded probabilities](../examples/navigation_response.json):
 
 ```json
 {
@@ -95,16 +95,15 @@ the model's candidate probabilities.
 
 ## Run either request
 
-After [training the movement checkpoint](navigation.md), use the training Python
-environment:
+After [training](training.md), use the training Python environment:
 
 ```bash
 source scripts/env.sh
 .venv/bin/python examples/predict.py \
-  --backend jax --model runs/navigation-rehearsal \
+  --backend jax --model runs/train \
   --request examples/navigation_request.json
 .venv/bin/python examples/predict.py \
-  --backend jax --model runs/navigation-rehearsal \
+  --backend jax --model runs/train \
   --request examples/doom_request.json
 ```
 
@@ -113,11 +112,11 @@ These commands execute the model. They never read the saved response files.
 trajectory hashes. The response files wrap exact recorded probabilities in the
 current API structure; their values can vary slightly across numerical backends.
 
-## Original local-safety interface
+## Original open/blocked interface
 
 [maze_request.json](../examples/maze_request.json) asks four Boolean questions
 about neighboring cells. Its [MLX FP32 response](../examples/maze_response.json)
-comes from `maze-expanded`, on an existing validation observation:
+comes from an earlier open/blocked checkpoint, on an existing validation observation:
 
 | Question | P(true) |
 | --- | ---: |
@@ -126,11 +125,11 @@ comes from `maze-expanded`, on an existing validation observation:
 | South is open | 0.7785 |
 | West is open | 0.3991 |
 
-After [setting up MLX and exporting that checkpoint](mlx.md):
+After [setting up MLX and exporting a checkpoint](mlx.md):
 
 ```bash
 .venv-mlx/bin/python examples/predict.py \
-  --backend mlx --model artifacts/maze-expanded-mlx \
+  --backend mlx --model artifacts/gemmajev-mlx \
   --request examples/maze_request.json
 ```
 

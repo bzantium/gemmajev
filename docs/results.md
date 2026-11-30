@@ -47,7 +47,7 @@ on the same frozen inputs. The original set has correlated questions and some
 local patterns shared with training. The expanded set separates maps and local
 pattern families, but its 50×50 loop-maze subset contains only one map.
 
-[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json) 
+[First result](results/baseline.json) | [Expanded-data result](results/maze-expanded.json)
 
 ## Apple GPU inference
 

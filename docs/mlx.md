@@ -1,8 +1,8 @@
 # Run the trained model on a Mac
 
-These measurements use an earlier open/blocked checkpoint
-([configs](../configs/history/)) on an Apple M2 Max GPU. They do not measure the
-published movement model, and a newly trained checkpoint gives different values.
+These measurements use an earlier open/blocked checkpoint on an Apple M2 Max
+GPU. They do not measure the published movement model, and a newly trained
+checkpoint gives different values.
 Use **FP32** by default: it closely matches the original candidate probabilities,
 while FP16 and 8-bit weights offered little additional speed in this measurement.
 Export preserves the trained weights; it does not perform additional training.

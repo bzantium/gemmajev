@@ -83,12 +83,16 @@ same case/output arguments. See [MLX setup](mlx.md).
 
 ## Results
 
-Both checkpoints were evaluated on the same frozen questions:
+All three were evaluated on the same frozen questions:
 
-| Task | Before movement training | After movement training and rehearsal |
-| --- | ---: | ---: |
-| Maze next direction, 196 questions | 24.0% | 70.4% |
-| ViZDoom expert action, 201 questions | 88.1% | 90.0% |
+| Task | Untrained starting model | Before movement training | After movement training and rehearsal |
+| --- | ---: | ---: | ---: |
+| Maze next direction, 196 questions | 23.0% | 24.0% | 70.4% |
+| ViZDoom expert action, 201 questions | 39.3% | 88.1% | 90.0% |
+
+The untrained starting model is pretrained Gemma with the seed-17 head and no
+updates; it gives the same answer to every question. See
+[results](results.md#movement-model).
 
 The Maze task here is next-direction selection, not the original local-safety
 Boolean task. Their accuracies should not be compared directly. ViZDoom's README

@@ -3,12 +3,24 @@
 ## Movement model
 
 The bundled three-maze recording uses `navigation-rehearsal`. On the same frozen
-validation questions, its parent and final checkpoint score:
+validation questions, the untrained starting model and the final checkpoint score:
 
-| Task | Parent | Movement model |
+| Task | Before training | Movement model |
 | --- | ---: | ---: |
-| Maze next direction, 196 questions | 24.0% | 70.4% |
-| ViZDoom action, 201 questions | 88.1% | 90.0% |
+| Maze next direction, 196 questions | 23.0% | 70.4% |
+| ViZDoom action, 201 questions | 39.3% | 90.0% |
+
+"Before training" is pretrained Gemma 3 270M IT with the candidate head
+initialized as training initializes it (seed 17), with no updates. It picks the
+same answer for every question (east in the Maze, right in ViZDoom), so its
+score equals the share of questions where that answer is correct. Across 50 head
+seeds the untrained score ranges from 1.0% to 52.0% (Maze) and 4.5% to 40.3%
+(ViZDoom). The ViZDoom value matches the pre-training score recorded by the
+first training run on GPU. The movement model's parent checkpoint scores 24.0%
+and 88.1%; see the [movement recipe](navigation.md#results).
+
+[Untrained result](results/untrained.json) |
+`.venv/bin/python scripts/evaluate_untrained.py`
 
 The three demo maps are included in training. Four separate development maps
 produce two shorter and two longer routes under the same controller. See the

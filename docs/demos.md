@@ -8,13 +8,12 @@ To watch the bundled recordings without installing dependencies, run
 
 ## Three mazes with movement and memory
 
-To reproduce the bundled three-maze recording, complete the
-[movement training recipe](navigation.md), then run:
+To run the three-maze cases with a trained checkpoint:
 
 ```bash
 source scripts/env.sh
 .venv/bin/python examples/navigate.py \
-  --model runs/navigation-rehearsal \
+  --model runs/train \
   --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit \
   --output runs/three-mazes-movement
 .venv/bin/python tools/build_maze_triptych.py \
@@ -32,7 +31,7 @@ with the recording command below.
 ```bash
 source scripts/env.sh
 .venv/bin/python examples/games.py \
-  --run runs/maze-expanded --output runs/two-games
+  --run runs/train --output runs/two-games
 .venv/bin/python tools/build_demo.py \
   --rollout runs/two-games --output demo-output
 .venv/bin/python -m http.server 8794 --directory demo-output
@@ -44,16 +43,16 @@ services. The builder independently checks the environment transitions.
 ViZDoom requires the `games` extra. Default replay fonts use system fallbacks;
 optional font files are not distributed here.
 
-## Three mazes with the local-safety model
+## Three mazes with the open/blocked interface
 
-This reproduces the original local-safety interface and MLX timing cases, not
-the current bundled three-maze video. The seeds are:
+This runs the original open/blocked interface on the MLX timing cases, not the
+bundled three-maze video. The seeds are:
 `2026121201`, `2026121202`, `2026121203`. Each generates a 50×50 loop maze.
 
 ```bash
 .venv/bin/python examples/prepare_mazes.py
 .venv/bin/python examples/maze.py \
-  --run runs/maze-expanded \
+  --run runs/train \
   --cases data/gemmajev-three-mazes/cases.jsonl \
   --output runs/three-mazes
 .venv/bin/python tools/build_maze_triptych.py \
@@ -92,9 +91,9 @@ can run on CPU:
 
 ```bash
 JAX_PLATFORMS=cpu .venv/bin/python tools/benchmark_cpu.py \
-  --run runs/maze-expanded --cores 8 --output runs/cpu-check
+  --run runs/train --cores 8 --output runs/cpu-check
 ```
 
-The recorded eight-core Xeon measurement fell from 7.87 seconds to 1.26 seconds
-per observation after compact batching. These are warm measurements on a small
+The recorded eight-core Xeon measurement, on the earlier open/blocked checkpoint,
+fell from 7.87 seconds to 1.26 seconds per observation after compact batching. These are warm measurements on a small
 fixed input set. See the separate MLX measurements for the M2 Max.

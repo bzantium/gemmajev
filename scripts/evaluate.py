@@ -1,4 +1,4 @@
-"""Compare a continued checkpoint with its parent on identical frozen questions."""
+"""Compare two checkpoints on identical frozen local open/blocked and ViZDoom questions."""
 
 import argparse
 import hashlib
@@ -42,7 +42,7 @@ def binary_details(scores, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True)
-    parser.add_argument("--reference", default="runs/baseline")
+    parser.add_argument("--reference", required=True)
     parser.add_argument("--dataset", default="data/gemmajev-maze-v2")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()

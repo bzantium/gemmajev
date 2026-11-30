@@ -13,7 +13,7 @@ import numpy as np
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", default="runs/maze-expanded")
+    parser.add_argument("--run", default="runs/train")
     parser.add_argument("--output", required=True)
     parser.add_argument("--cores", type=int, default=8)
     args = parser.parse_args()

@@ -40,7 +40,7 @@ class GameTrainer(PeftTrainer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/baseline.json")
+    parser.add_argument("--config", default="configs/train.json")
     parser.add_argument("--output", required=True)
     parser.add_argument("--initial-run", help="Override the source checkpoint in the configuration")
     args = parser.parse_args()
@@ -128,6 +128,12 @@ def main():
     priority_schedule = None
     if cfg.get("maze_error_replay"):
         assert task_batches["maze"] == 4
+        # Replay ranks binary open/blocked rows stored under task "maze".
+        assert all(
+            row["question_id"].startswith("clear_")
+            for row in rows["train"]
+            if row["task"] == "maze"
+        ), "maze_error_replay needs open/blocked rows under task maze"
         if cfg.get("maze_replay_cache"):
             cached = json.loads((cache_run / "metadata.json").read_text())
             assert cached["config"].get("observation_layout", "original") == cfg.get(
@@ -161,7 +167,7 @@ def main():
         print(json.dumps({"maze_error_replay": report}), flush=True)
     indices = []
     probes = {}
-    for task in ("maze", "basic"):
+    for task in task_batches:
         pool = np.array([i for i, row in enumerate(rows["train"]) if row["task"] == task])
         if cfg.get("train_limit_per_task"):
             pool = pool[: cfg["train_limit_per_task"]]
@@ -213,9 +219,11 @@ def main():
             flush=True,
         )
 
+    validation_tasks = list(dict.fromkeys(r["task"] for r in rows["validation"]))
+
     def evaluate(label):
         result = {}
-        for task in ("maze", "basic"):
+        for task in validation_tasks:
             mask = np.array([r["task"] == task for r in rows["validation"]])
             metrics, scores = evaluate_arrays(
                 model, {k: v[mask] for k, v in data["validation"].items()}, batch_size=8

@@ -1,27 +1,24 @@
 # Maze navigation with memory
 
-This recipe adds a movement question to the existing Gemma checkpoint. The model
+The movement question asks for the next direction at a junction. The model
 sees a 5×5 window, the goal offset, previous move and directional visit/attempt
 history. It scores north, east, south and west.
 
 The controller derives legal directions from the visible window and excludes
 already explored branches. Gemma ranks the available passages at junctions. A
 DFS stack handles required backtracking; forced single-direction moves do not
-invoke the model. This controller differs from the original local-safety demo,
-so compare the parent and trained model using the same new controller.
+invoke the model. This controller differs from the original open/blocked demo.
 
 ## Data
 
 The three demonstration maps **are included in training**. Recordings on these
 maps are demonstrations of fitted behavior, not evidence of unseen-map performance.
 Four separate 50×50 maps are reserved for validation and four more for gameplay
-testing. The test maps do not supply training examples. The run lengths are fixed
-in advance; test results are reported without selecting an intermediate checkpoint.
+testing. The test maps do not supply training examples.
 
-Movement training contains 1,322 examples: 441 from the demo maps and 881 from
-20 generated maps. Another 2,174 original ViZDoom examples rehearse the existing
-task. Training samples three demo movement questions, three generated movement
-questions and two ViZDoom questions per batch.
+The movement data contains 1,322 examples: 441 from the demo maps and 881 from
+20 generated maps. It is trained together with the open/blocked Maze and ViZDoom
+questions; see [data and training](training.md).
 
 An offline teacher uses the full map to label useful directions. Occasional
 off-route moves expose recovery states. **The teacher's map and distance values
@@ -29,75 +26,53 @@ are not included in model inputs or available to the inference controller.**
 Question accuracy alone does not establish efficient navigation under partial
 observability; complete rollouts are evaluated separately.
 
-```bash
-source scripts/env.sh
-.venv/bin/python examples/prepare_mazes.py
-.venv/bin/python scripts/prepare_navigation.py
-.venv/bin/python scripts/check_inputs.py --config configs/navigation.json
-.venv/bin/python scripts/train.py \
-  --config configs/navigation.json --output runs/navigation-v1
-```
-
-The continuation uses `runs/maze-expanded` as its parent, 1,200 Tunix SFT updates,
-batch size 8 and learning rate 3e-5 on one GPU. Existing checkpoints and the
-original safety interface remain available.
-
-An additional 800-update continuation uses `configs/navigation-rehearsal.json`.
-It lowers the learning rate to 1e-5 and samples four movement questions and four
-ViZDoom questions per batch after the first continuation reduced ViZDoom accuracy.
-This reuses the same 2,174 expert-labelled ViZDoom examples from 419 episodes;
-it does not add synthetic labels or change the validation data.
+## Run the movement controller
 
 ```bash
-.venv/bin/python scripts/train.py \
-  --config configs/navigation-rehearsal.json --output runs/navigation-rehearsal
+.venv/bin/python examples/navigate.py \
+  --model runs/train \
+  --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit \
+  --output runs/navigation-eval/demo
+.venv/bin/python examples/navigate.py \
+  --model runs/train \
+  --cases data/gemmajev-navigation-v1/test-maps.jsonl \
+  --output runs/navigation-eval/test
 ```
 
-## Compare the same controller before and after training
-
-```bash
-for model in maze-expanded navigation-rehearsal; do
-  .venv/bin/python examples/navigate.py \
-    --model "runs/$model" \
-    --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit \
-    --output "runs/navigation-eval/$model-demo"
-  .venv/bin/python examples/navigate.py \
-    --model "runs/$model" \
-    --cases data/gemmajev-navigation-v1/test-maps.jsonl \
-    --output "runs/navigation-eval/$model-test"
-done
-.venv/bin/python tools/compare_mazes.py \
-  --reference runs/navigation-eval/maze-expanded-demo \
-  --candidate runs/navigation-eval/navigation-rehearsal-demo \
-  --output runs/navigation-eval/comparison-demo.json
-```
+To compare two checkpoints, run both and pass the two output folders to
+`tools/compare_mazes.py --reference ... --candidate ... --output ...`.
 
 Reports distinguish model calls, forced moves and cases where the controller
 masks an unavailable top-ranked action. Every trajectory is replayed against the
 environment. No cached answer is reused solely because coordinates match: the
 visit history changes the input.
 
-For Mac inference, export the continuation using `scripts/export_mlx.py`, then
-use `examples/navigate.py --backend mlx --model artifacts/navigation-mlx` with the
+For Mac inference, export the checkpoint using `scripts/export_mlx.py`, then
+use `examples/navigate.py --backend mlx --model artifacts/gemmajev-mlx` with the
 same case/output arguments. See [MLX setup](mlx.md).
 
 ## Results
 
-Both checkpoints were evaluated on the same frozen questions:
+On the same frozen questions, before training (pretrained Gemma with the
+seed-17 head and no updates) and the published model:
 
-| Task | Before movement training | After movement training and rehearsal |
+| Task | Before training | Published model |
 | --- | ---: | ---: |
-| Maze next direction, 196 questions | 24.0% | 70.4% |
-| ViZDoom expert action, 201 questions | 88.1% | 90.0% |
+| Maze next direction, 196 questions | 23.0% | 70.4% |
+| ViZDoom expert action, 201 questions | 39.3% | 90.0% |
 
-The Maze task here is next-direction selection, not the original local-safety
+Before training, the model gives the same answer to every question. See
+[results](results.md#movement-model).
+
+The Maze task here is next-direction selection, not the original open/blocked
 Boolean task. Their accuracies should not be compared directly. ViZDoom's README
-case succeeded with both checkpoints: 13 decisions, 49 ticks and one shot. Each
+case succeeds: 13 decisions, 49 ticks and one shot. Each
 recorded episode replayed without an environment mismatch.
 
-With the **same new exploration controller** before and after training:
+With the **same exploration controller**, compared with an earlier checkpoint
+trained on the open/blocked question and ViZDoom only:
 
-| Demonstration seed | Parent attempts | Trained attempts |
+| Demonstration seed | Earlier checkpoint attempts | Movement model attempts |
 | --- | ---: | ---: |
 | 2026121201 | 756 | 226 |
 | 2026121202 | 729 | 131 |
@@ -105,14 +80,14 @@ With the **same new exploration controller** before and after training:
 
 All three finish, with no collisions. The original controller's recordings used
 627 / 401 / 751 attempts. Comparing with those videos mixes a controller change
-with training; the table above isolates the checkpoint change. Legal-action
+with training; the table above isolates the model change. Legal-action
 masking prevents wall collisions, and the DFS stack supplies backtracking. Goal
 completion and zero collisions alone are therefore not evidence of model skill.
 
 On four separate maps, total attempts fell from 4,866 to 3,218. Two routes got
-shorter and two got longer. All four completed under both checkpoints. These
-maps were excluded from training but inspected after the first continuation;
-the final results are development evaluation, not a fresh blind benchmark.
+shorter and two got longer. All four completed with both checkpoints. These
+maps were excluded from training but inspected during development; the results
+are development evaluation, not a fresh blind benchmark.
 
 The three-map recording uses the final GPU trajectories, with accelerated
 playback. It is a demonstration of fitted behavior, not unseen-map generalization.

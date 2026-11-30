@@ -1,0 +1,94 @@
+{
+  "status": "Same published model, two question interfaces, the same three demonstration maps",
+  "model": {
+    "huggingface": "bzantium/gemma-3-270m-jev-mlx",
+    "revision": "84c66b5e1befbbb657af2e11a1c3369dc2554514",
+    "export_manifest_sha256": "db537e4cee8a9f7dd06ff5b793281242fd27d0e53f2a4b3f8c007316752cad80",
+    "training_metadata_sha256": "76a58fd347d1446e9d570449ac152688374a7119e081751db6da3eed5db9ae31",
+    "training_run": "runs/navigation-rehearsal",
+    "checkpoint_step": 800,
+    "backend": "MLX FP32 on Apple silicon"
+  },
+  "before": {
+    "interface": "Four open/blocked questions per step (one per neighboring cell)",
+    "controller": "Original exploration controller (references/nanojev-upstream/scripts/evaluate_model_edges_maze.py); collisions count as attempts",
+    "command": "examples/maze_mlx.py --model artifacts/gemma-3-270m-jev-mlx --precision float32",
+    "cases_sha256": "560030ac4e8b3f3b28e244f54085f74ed0803aa053c8b24d42454b4a915984dd"
+  },
+  "after": {
+    "interface": "One movement question at each junction",
+    "controller": "Model ranks available unvisited legal passages; DFS stack backtracks; forced moves skip inference",
+    "command": "examples/navigate.py --backend mlx --model artifacts/gemma-3-270m-jev-mlx --cases data/gemmajev-navigation-v1/train-maps.jsonl --scope demo_fit",
+    "cases_sha256": "0abc3f66af8f98ef10f0be79c5d490c1c24580a3af5277e4ca53a54154d4fc8e"
+  },
+  "totals": {
+    "before_attempts": 5799,
+    "after_attempts": 557,
+    "before_collisions": 2500,
+    "after_collisions": 0
+  },
+  "cases": [
+    {
+      "case": "gemmajev-demo:50:2026121201",
+      "before": {
+        "goal": true,
+        "attempts": 4084,
+        "successful_moves": 2222,
+        "collisions": 1862,
+        "atomic_questions": 4712
+      },
+      "after": {
+        "goal": true,
+        "attempts": 226,
+        "collisions": 0,
+        "model_calls": 46,
+        "forced_moves": 180,
+        "replay_verified": true
+      }
+    },
+    {
+      "case": "gemmajev-demo:50:2026121202",
+      "before": {
+        "goal": true,
+        "attempts": 974,
+        "successful_moves": 625,
+        "collisions": 349,
+        "atomic_questions": 2168
+      },
+      "after": {
+        "goal": true,
+        "attempts": 131,
+        "collisions": 0,
+        "model_calls": 39,
+        "forced_moves": 92,
+        "replay_verified": true
+      }
+    },
+    {
+      "case": "gemmajev-demo:50:2026121203",
+      "before": {
+        "goal": true,
+        "attempts": 741,
+        "successful_moves": 452,
+        "collisions": 289,
+        "atomic_questions": 1456
+      },
+      "after": {
+        "goal": true,
+        "attempts": 200,
+        "collisions": 0,
+        "model_calls": 72,
+        "forced_moves": 128,
+        "replay_verified": true
+      }
+    }
+  ],
+  "scope": [
+    "demo_fit"
+  ],
+  "caveats": [
+    "The question and the controller both change, so this is not a controlled comparison of the question alone.",
+    "All three maps are included in movement training.",
+    "Zero collisions in the after column come from legal-action masking in the controller, not from the model."
+  ]
+}

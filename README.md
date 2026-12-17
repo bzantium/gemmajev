@@ -33,7 +33,7 @@ No GPU is needed to follow along: play the recorded demos with
 [Transformers](docs/huggingface.md#transformers). Training needs one Linux GPU and access to the
 Gemma 3 270M IT base model on Hugging Face; see the [training guide](docs/training.md).
 
-Slides and the recording will be linked here after the talk.
+[Slides](https://docs.google.com/presentation/d/11pkCUXTNRtzHrBkSRiqQaSB58mF-ZP8e_hJV_Pm-llo/edit?usp=sharing) (Google Slides).
 
 This is an independent community project. It is not affiliated with or endorsed by Google or TypeSafe.
 
